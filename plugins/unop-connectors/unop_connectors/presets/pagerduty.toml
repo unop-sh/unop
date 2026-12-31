@@ -1,0 +1,13 @@
+# PagerDuty REST API v2: incidents and services
+# Documentation: https://developer.pagerduty.com/docs/authentication
+# Secret: the complete value "Token token=KEY", or an OAuth token alone
+# To create or change an incident, PagerDuty also wants headers = { From = "address of a user" }
+
+description = "PagerDuty REST API v2: incidents and services"
+
+[connections.pagerduty]
+base_url = "https://api.pagerduty.com"
+methods = ["GET", "POST", "PUT"]
+paths = ["/incidents", "/incidents/*", "/services", "/services/*", "/oncalls"]
+secret_ref = "env://PAGERDUTY_AUTH"
+expect_content_type = "application/json"

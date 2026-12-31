@@ -1,0 +1,13 @@
+# Twilio API: SMS messages
+# Documentation: https://www.twilio.com/docs/messaging/api/message-resource
+# Secret: the complete value "Basic <base64>" of API_KEY_SID:API_KEY_SECRET
+# Twilio wants a form: ctx.request(..., form={...}). A sent message cannot come back
+
+description = "Twilio API: SMS messages"
+
+[connections.twilio]
+base_url = "https://api.twilio.com"
+methods = ["GET", "POST"]
+paths = ["/2010-04-01/Accounts/*/Messages.json", "/2010-04-01/Accounts/*/Messages/*"]
+secret_ref = "env://TWILIO_AUTH"
+expect_content_type = "application/json"

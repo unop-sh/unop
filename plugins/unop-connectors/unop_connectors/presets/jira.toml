@@ -1,0 +1,13 @@
+# Jira Cloud REST API v3: issues and search
+# Documentation: https://developer.atlassian.com/cloud/jira/platform/rest/v3/
+# Secret: the complete value "Basic <base64>" of EMAIL:API_TOKEN
+# Replace {site} with yours. Until then, unop check refuses a request
+
+description = "Jira Cloud REST API v3: issues and search"
+
+[connections.jira]
+base_url = "https://{site}.atlassian.net"
+methods = ["GET", "POST", "PUT", "DELETE"]
+paths = ["/rest/api/3/issue", "/rest/api/3/issue/*", "/rest/api/3/search/jql"]
+secret_ref = "env://JIRA_AUTH"
+expect_content_type = "application/json"

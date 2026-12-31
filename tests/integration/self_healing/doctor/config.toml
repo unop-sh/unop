@@ -1,0 +1,16 @@
+[workflow]
+name = "agent-doctor"
+
+[connections.daemon]                        # unop-daemon itself, as a user with the role operator: it cannot approve, roll back, or stop
+base_url = "https://unop.example.com"
+methods = ["GET", "POST"]
+paths = ["/api/workspaces/agents/*"]
+secret_ref = "env://DOCTOR_TOKEN"
+
+[connections.desk]                          # the target system of the agent. The doctor can only read it
+base_url = "https://desk.example.com"
+methods = ["GET"]
+paths = ["/health", "/tickets/*"]
+
+[vars]
+wait_s = 20

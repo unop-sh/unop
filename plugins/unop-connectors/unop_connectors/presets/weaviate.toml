@@ -1,0 +1,15 @@
+# Weaviate vector database
+# Documentation: https://docs.weaviate.io/weaviate/api/rest
+# Secret: an API key. unop sends it as a Bearer token
+# Replace {cluster} with the REST address of your cluster
+# The GraphQL address can read each collection: the class name is in the body. Use a key with a role for one collection
+# A search is also a POST. To let only the search run without a question, use two connections: see "Vector databases" in the README
+
+description = "Weaviate vector database"
+
+[connections.weaviate]
+base_url = "https://{cluster}.weaviate.cloud"
+methods = ["GET", "POST", "PUT", "DELETE"]
+paths = ["/v1/graphql", "/v1/objects", "/v1/objects/Public_kb/*", "/v1/batch/objects"]
+secret_ref = "env://WEAVIATE_API_KEY"
+expect_content_type = "application/json"

@@ -1,0 +1,10 @@
+[tool.uv.workspace]
+members = ["core", "plugins/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["core/tests", "plugins/*/tests", "tests/integration"]
+addopts = "--import-mode=importlib"
+pythonpath = ["core/tests"]  # the helpers of the core tests
+
+[tool.mypy]
+exclude = ["core/unop/templates/"]  # each template has a module named workflow

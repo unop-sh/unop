@@ -1,0 +1,13 @@
+# Ollama on this computer
+# Documentation: https://docs.ollama.com/api/openai-compatibility
+# Secret: none
+# To answer agent calls: runner = "openai-compat", and preset = "ollama" in [plugins.openai-compat]
+# For a server on this computer, the operator permits it in policy.toml: allow_private_network = true in [plugins.model-api]
+
+description = "Ollama on this computer"
+
+[connections.ollama]
+type = "model-api"
+base_url = "http://127.0.0.1:11434"
+methods = ["POST"]
+paths = ["v1/chat/completions", "v1/embeddings", "v1/responses"]

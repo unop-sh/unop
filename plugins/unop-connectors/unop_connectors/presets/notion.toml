@@ -1,0 +1,14 @@
+# Notion API: pages, databases, and data sources
+# Documentation: https://developers.notion.com/reference/versioning
+# Secret: the token alone. unop sends it as a Bearer token
+# 2026-12-01 has breaking changes. To stay on an earlier version, pin it: headers = { Notion-Version = "2025-09-03" }
+
+description = "Notion API: pages, databases, and data sources"
+
+[connections.notion]
+base_url = "https://api.notion.com"
+methods = ["GET", "POST", "PATCH"]
+paths = ["/v1/pages", "/v1/pages/*", "/v1/databases/*", "/v1/data_sources/*", "/v1/blocks/*", "/v1/search", "/v1/users/me"]
+secret_ref = "env://NOTION_TOKEN"
+expect_content_type = "application/json"
+headers = { Notion-Version = "2026-12-01" }

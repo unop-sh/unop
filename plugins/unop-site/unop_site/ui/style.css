@@ -1,0 +1,9 @@
+/* The site uses the shared style.css first, then this file. */
+.page { max-width: 1040px; }
+.page > * + * { margin-top: var(--space-2); }
+.page h1 { font-size: 24px; line-height: 32px; } .page h2 { margin-top: var(--space-4); }
+.page ul { list-style: disc; padding-inline-start: var(--space-3); }
+.page input { width: 100%; max-width: 480px; display: block; margin-top: var(--space-1); }
+svg { max-width: 100%; height: auto; } svg text { fill: var(--text); font: 14px var(--font-sans); } svg .label { font-size: 12px; fill: var(--text-muted); }
+svg rect { fill: var(--surface); stroke: var(--control); } svg .ask rect { stroke: var(--warn); stroke-width: 2; } svg .subflow rect { stroke-dasharray: 5 3; }
+svg path { fill: none; stroke: var(--text-muted); } svg marker path { fill: var(--text-muted); }

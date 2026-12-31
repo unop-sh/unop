@@ -1,0 +1,26 @@
+name: release
+
+# Publishes all packages to PyPI. Start it by hand: Actions, release, Run workflow. A version that is already on PyPI is skipped.
+# Each project on PyPI must first name this file and the environment pypi as its Trusted Publisher. No token is stored here.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv build --all-packages
+      - run: uv publish --trusted-publishing always --check-url https://pypi.org/simple/

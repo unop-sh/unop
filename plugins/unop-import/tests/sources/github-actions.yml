@@ -1,0 +1,33 @@
+name: Ship it 🚢
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+env:
+  REGION: eu-west-1
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run the "tests"
+        run: |
+          npm ci
+          npm test -- --ref ${{ github.ref }}
+  deploy:
+    needs: [test]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Deploy
+        run: ./deploy.sh --region eu-west-1
+      - name: Notify
+        if: ${{ github.event.head_commit.message != '' }}
+        run: |
+          curl -X POST -H "Authorization: Bearer @@TOKEN@@" https://hooks.example.com/deploys
+  docs:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - run: make docs

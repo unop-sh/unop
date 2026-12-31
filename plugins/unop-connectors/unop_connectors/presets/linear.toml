@@ -1,0 +1,15 @@
+# Linear GraphQL API
+# Documentation: https://linear.app/developers/graphql
+# Secret: a personal API key. Linear wants it without the word Bearer, thus secret_header is set
+# For an OAuth token, delete secret_header and use oauth://linear
+# One address does all reads and changes. unop cannot see which one it is
+
+description = "Linear GraphQL API"
+
+[connections.linear]
+base_url = "https://api.linear.app"
+methods = ["POST"]
+paths = ["/graphql"]
+secret_ref = "env://LINEAR_API_KEY"
+secret_header = "Authorization"
+expect_content_type = "application/json"

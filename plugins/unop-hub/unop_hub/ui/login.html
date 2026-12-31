@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in - unop servers</title>
+<link rel="icon" href="/icon.svg">
+<script src="/theme.js"></script>
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/theme.css">
+<script type="module" src="/login.js"></script>
+</head>
+<body>
+<main class="login">
+  <h1>unop servers</h1>
+  <form id="login" class="stack">
+    <label for="token">Access token</label>
+    <input id="token" type="password" autocomplete="current-password" required autofocus aria-describedby="where">
+    <p id="where" class="muted">The token is in the file ~/.config/unop/hub.token on the computer that runs unop-hub.</p>
+    <p id="message" class="danger" role="alert" hidden></p>
+    <button class="primary">Sign in</button>
+  </form>
+  <p id="sso" hidden><a href="/login/start">Sign in with your organization</a></p>
+</main>
+</body>
+</html>

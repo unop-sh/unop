@@ -1,0 +1,13 @@
+# Zendesk Support API v2: tickets, users, and search
+# Documentation: https://developer.zendesk.com/api-reference/introduction/security-and-auth/
+# Secret: an OAuth access token. Zendesk says that its API tokens are deprecated
+# Replace {subdomain} with yours. Until then, unop check refuses a request
+
+description = "Zendesk Support API v2: tickets, users, and search"
+
+[connections.zendesk]
+base_url = "https://{subdomain}.zendesk.com"
+methods = ["GET", "POST", "PUT", "DELETE"]
+paths = ["/api/v2/tickets.json", "/api/v2/tickets/*", "/api/v2/users/me.json", "/api/v2/search.json"]
+secret_ref = "env://ZENDESK_TOKEN"
+expect_content_type = "application/json"

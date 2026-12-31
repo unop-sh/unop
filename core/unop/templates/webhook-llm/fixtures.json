@@ -1,0 +1,3 @@
+{
+  "POST https://crm.example.com/v1/leads": {"status": 201, "body": {"id": "lead-7"}}
+}

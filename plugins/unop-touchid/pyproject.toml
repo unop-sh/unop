@@ -1,0 +1,33 @@
+[project]
+name = "unop-touchid"
+version = "0.1.0"
+description = "Touch ID approvals on macOS for unop"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+dependencies = ["unop>=0.1.0"]
+
+[project.urls]
+Homepage = "https://github.com/unop-sh/unop/tree/main/plugins/unop-touchid"
+Repository = "https://github.com/unop-sh/unop"
+Issues = "https://github.com/unop-sh/unop/issues"
+
+[project.entry-points."unop.plugins"]
+"approval:touchid" = "unop_touchid:TouchIdApprovalDriver"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.uv.sources]
+unop = { workspace = true }
+
+[build-system]
+requires = ["uv_build>=0.10.12,<0.11"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = ""
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--import-mode=importlib"

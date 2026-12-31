@@ -1,0 +1,10 @@
+{"name": "x", "properties": {"displayName": "Purchase – approval ✅", "definition": {"$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#", "contentVersion": "1.0.0.0", "parameters": {"$connections": {"type": "Object"}},
+ "triggers": {"manual": {"type": "Request", "kind": "Http", "inputs": {}}},
+ "actions": {
+  "Set_the_text": {"type": "Compose", "runAfter": {}, "inputs": "@concat('Purchase of ', triggerBody()?['item'])"},
+  "Ask": {"type": "OpenApiConnectionWebhook", "runAfter": {"Set_the_text": ["Succeeded"]}, "inputs": {"host": {"connectionName": "shared_approvals", "operationId": "StartAndWaitForAnApproval", "apiId": "/providers/Microsoft.PowerApps/apis/shared_approvals"}, "parameters": {"approvalType": "Basic", "WebhookApprovalCreationInput/title": "@outputs('Set_the_text')"}}},
+  "Is_it_large": {"type": "If", "runAfter": {"Ask": ["Succeeded"]}, "expression": {"and": [{"greater": ["@triggerBody()?['amount']", 500]}]}, "actions": {
+    "Order": {"type": "Http", "runAfter": {}, "inputs": {"method": "POST", "uri": "https://erp.example.com/orders", "headers": {"Authorization": "Bearer @@TOKEN@@"}, "body": {"item": "@triggerBody()?['item']", "amount": "@triggerBody()?['amount']"}}}},
+   "else": {"actions": {"Mail": {"type": "OpenApiConnection", "runAfter": {}, "inputs": {"host": {"connectionName": "shared_office365", "operationId": "SendEmailV2", "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"}, "parameters": {"emailMessage/To": "ops@example.com", "emailMessage/Subject": "Small", "emailMessage/Body": "@{outputs('Set_the_text')} is small"}}}}}},
+  "Each_line": {"type": "Foreach", "runAfter": {"Is_it_large": ["Succeeded"]}, "foreach": "@triggerBody()?['lines']", "actions": {"Note": {"type": "Compose", "runAfter": {}, "inputs": "x"}}},
+  "On_error": {"type": "Compose", "runAfter": {"Each_line": ["Failed"]}, "inputs": "failed"}}}}}

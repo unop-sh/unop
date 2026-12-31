@@ -1,0 +1,7 @@
+{
+  "GET https://alerts.example.com/v1/alerts/1001": {"body": {"id": "1001", "host": "web-1", "text": "HTTPS check failed"}},
+  "EXEC ssh://ops@bastion.example.com/ping *": {"body": {"exit_code": 0, "stdout": "3 packets transmitted, 3 received", "stderr": ""}},
+  "EXEC ssh://ops@bastion.example.com/nc *": {"body": {"exit_code": 1, "stdout": "", "stderr": "connection refused"}},
+  "POST https://balancer.example.com/v1/pools/web/drains": {"status": 201, "body": {"id": "drain-7"}},
+  "GET https://balancer.example.com/v1/pools/web": {"body": {"active": 1}}
+}

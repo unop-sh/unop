@@ -1,0 +1,13 @@
+# Slack Web API: messages and channels
+# Documentation: https://docs.slack.dev/apis/web-api/
+# Secret: a bot token (xoxb-...). unop sends it as a Bearer token
+# Slack answers 200 with "ok": false for an error. Examine body["ok"] in the workflow
+
+description = "Slack Web API: messages and channels"
+
+[connections.slack]
+base_url = "https://slack.com"
+methods = ["GET", "POST"]
+paths = ["/api/auth.test", "/api/chat.postMessage", "/api/chat.update", "/api/chat.delete", "/api/conversations.list", "/api/conversations.history"]
+secret_ref = "env://SLACK_BOT_TOKEN"
+expect_content_type = "application/json"

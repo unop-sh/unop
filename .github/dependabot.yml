@@ -1,0 +1,23 @@
+# Dependabot opens a pull request for each new stable release. ci.yml then tests it. Nothing merges by itself.
+#
+# Pre-releases: Dependabot has no key for them. By itself it ignores alpha, beta, rc, and dev releases, except when the
+# version in uv.lock or a requirement in a pyproject.toml is itself a pre-release. Thus do not write a requirement such as ">=2.0rc1".
+version: 2
+updates:
+  - package-ecosystem: uv
+    # The workspace has one uv.lock, here. From the root, Dependabot also reads each member in [tool.uv.workspace]: core/ and
+    # plugins/*/. Do not add plugins/* as directories: a member has no uv.lock, thus its pull request would fail "uv sync --locked".
+    directory: /
+    schedule:
+      interval: weekly
+    # Change a range in a pyproject.toml only when it does not include the new release.
+    versioning-strategy: increase-if-necessary
+    ignore:
+      # The packages of this workspace. Their version is a dev version, and they do not come from a package index.
+      - dependency-name: unop
+      - dependency-name: unop-*
+  # ci.yml pins each action to a commit.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

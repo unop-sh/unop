@@ -1,0 +1,14 @@
+# Qwen models of Alibaba Cloud Model Studio
+# Documentation: https://www.alibabacloud.com/help/en/model-studio/compatibility-of-openai-with-dashscope
+# Secret: the API key alone. unop sends it as a Bearer token
+# To answer agent calls: runner = "openai-compat", and preset = "qwen-dashscope" in [plugins.openai-compat]
+# This is the address for Singapore. For China (Beijing): https://dashscope.aliyuncs.com. A key works for one region only
+
+description = "Qwen models of Alibaba Cloud Model Studio"
+
+[connections.qwen-dashscope]
+type = "model-api"
+base_url = "https://dashscope-intl.aliyuncs.com"
+methods = ["POST"]
+paths = ["compatible-mode/v1/chat/completions", "compatible-mode/v1/embeddings"]
+secret_ref = "env://DASHSCOPE_API_KEY"

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>unop</title>
+<link rel="icon" href="/icon.svg">
+<script src="/theme.js"></script>
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/theme.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body class="shell">
+<a class="skip" href="#needs-title">Skip to what needs you</a>
+<aside class="side" aria-label="Views of unop">
+  <p class="brand"><img src="/icon.svg" alt="" width="20" height="20"> unop</p>
+  <nav id="nav" aria-label="Views"></nav>
+  <div id="who" class="who"></div>
+</aside>
+<header>
+  <button id="menu" type="button" class="quiet">Menu</button>
+  <h1 id="place">Overview</h1>
+  <p id="link" class="row muted" role="status">Connecting</p>
+  <label id="workspace-label" class="row" hidden>Workspace <select id="workspace"></select></label>
+  <div class="row push">
+    <button id="palette" type="button" class="quiet">Search <kbd class="hint">⌘K / Ctrl+K</kbd></button>
+    <button id="theme" type="button" class="quiet">Theme</button>
+    <button id="rearm" type="button" hidden>Allow runs again</button>
+    <button id="kill-all" type="button" class="danger">Stop everything</button>
+  </div>
+</header>
+<p id="lost" class="banner" role="alert" hidden>Connection lost. What you see can be out of date. Trying again.</p>
+<p id="halted" class="banner" role="status" hidden>Everything is stopped. No run can start or continue until you choose Allow runs again.</p>
+<main>
+  <section id="overview">
+    <div id="tiles" data-part="home"></div>
+    <section aria-labelledby="needs-title" data-part="approvals">
+      <h2 id="needs-title" tabindex="-1">Needs you now</h2>
+      <div id="needs"><p class="muted">Loading</p></div>
+    </section>
+    <section aria-labelledby="runs-title" data-part="runs">
+      <div class="row spread">
+        <h2 id="runs-title" tabindex="-1">Runs</h2>
+        <p class="hint muted"><kbd>j</kbd> <kbd>k</kbd> move, <kbd>Enter</kbd> opens, <kbd>Esc</kbd> closes</p>
+      </div>
+      <div id="runs"><p class="muted">Loading</p></div>
+    </section>
+    <section aria-labelledby="workflows-title" data-part="workflows">
+      <h2 id="workflows-title" tabindex="-1">Workflows</h2>
+      <div id="workflows"><p class="muted">Loading</p></div>
+    </section>
+  </section>
+  <section id="activity" hidden>
+    <section aria-labelledby="activity-title">
+      <h2 id="activity-title" tabindex="-1">Live events</h2>
+      <p class="muted">Each journal event of this workspace since you opened this page.</p>
+      <div id="events"></div>
+    </section>
+  </section>
+  <section id="connections" hidden>
+    <section aria-labelledby="connections-title">
+      <h2 id="connections-title" tabindex="-1">Connections and packs</h2>
+      <p class="muted">What the workflows of this workspace can reach. You see the name of a secret, never its value.</p>
+      <div id="connections-list" class="stack"><p class="muted">Loading</p></div>
+    </section>
+  </section>
+  <section id="metrics" hidden>
+    <section aria-labelledby="metrics-title">
+      <h2 id="metrics-title" tabindex="-1">Metrics</h2>
+      <div id="numbers" class="stack"><p class="muted">Loading</p></div>
+    </section>
+  </section>
+  <section id="audit" hidden>
+    <section aria-labelledby="audit-title">
+      <h2 id="audit-title" tabindex="-1">Audit</h2>
+      <p class="muted">The newest decisions, directives, and stops, with the person who sent them.</p>
+      <div id="decisions" class="stack"><p class="muted">Loading</p></div>
+    </section>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,38 @@
+[project]
+name = "unop-mail"
+version = "0.1.0"
+description = "Mail for unop: send with SMTP, read with IMAP and POP3, notify, and start runs from new mail"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+dependencies = ["unop>=0.1.0"]
+
+[project.urls]
+Homepage = "https://github.com/unop-sh/unop/tree/main/plugins/unop-mail"
+Repository = "https://github.com/unop-sh/unop"
+Issues = "https://github.com/unop-sh/unop/issues"
+
+[project.entry-points."unop.plugins"]
+"connection:smtp" = "unop_mail:Smtp"
+"events:smtp" = "unop_mail:Smtp"
+"connection:imap" = "unop_mail:Imap"
+"trigger:imap" = "unop_mail:Imap"
+"connection:pop3" = "unop_mail:Pop3"
+"trigger:pop3" = "unop_mail:Pop3"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.uv.sources]
+unop = { workspace = true }
+
+[build-system]
+requires = ["uv_build>=0.10.12,<0.11"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = ""
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--import-mode=importlib"

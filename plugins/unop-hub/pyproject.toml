@@ -1,0 +1,41 @@
+[project]
+name = "unop-hub"
+version = "0.1.0"
+description = "One console for several unop servers"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+dependencies = ["unop>=0.1.0", "unop-ui>=0.1.0"]
+
+[project.urls]
+Homepage = "https://github.com/unop-sh/unop/tree/main/plugins/unop-hub"
+Repository = "https://github.com/unop-sh/unop"
+Issues = "https://github.com/unop-sh/unop/issues"
+
+[project.scripts]
+unop-hub = "unop_hub.server:main"
+unop-hub-node = "unop_hub.agent:main"
+
+[project.optional-dependencies]
+access = ["unop-access>=0.1.0"]  # users and roles
+workspace = ["unop-daemon>=0.1.0"]  # for unop-hub-node --root
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.uv.sources]
+unop-access = { workspace = true }
+unop = { workspace = true }
+unop-ui = { workspace = true }
+unop-daemon = { workspace = true }
+
+[build-system]
+requires = ["uv_build>=0.10.12,<0.11"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = ""
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--import-mode=importlib"

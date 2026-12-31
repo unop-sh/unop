@@ -1,0 +1,7 @@
+{"metadata": {"version": "1.0"}, "zaps": [{"id": 1, "title": "New lead 🧲 → CRM", "status": "on", "nodes": {
+ "1": {"id": 1, "parent_id": null, "app": "WebHookCLIAPI@1.0.29", "action": "hook_v2", "params": {}, "title": null},
+ "2": {"id": 2, "parent_id": 1, "app": "FilterAPI", "action": "filter", "params": {"filter_criteria": [{"id": 1, "group": 0, "key": "1__score", "value": "50", "match": "gt"}]}},
+ "3": {"id": 3, "parent_id": 2, "app": "WebHookCLIAPI@1.0.29", "action": "post", "params": {"url": "https://crm.example.com/leads", "payload_type": "json", "data": {"email": "{{1__email}}", "name": "{{1__name}}"}, "headers": {"X-Api-Key": "@@KEY@@"}}},
+ "4": {"id": 4, "parent_id": 3, "app": "SlackCLIAPI@1.25.0", "action": "channel_message", "params": {"channel": "leads", "text": "New lead {{3__id}} 👋"}},
+ "5": {"id": 5, "parent_id": 4, "app": "CodeAPI@1.0.1", "action": "run_javascript", "params": {"code": "output = {password: '@@PASSWORD@@'}"}}
+}}]}

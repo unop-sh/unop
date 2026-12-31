@@ -1,0 +1,4 @@
+{
+  "POST https://deploy.example.com/v1/releases": {"status": 201, "body": {"id": "rel-42"}},
+  "GET https://status.example.com/health/*": {"body": {"ok": true, "version": "1.4.0"}}
+}

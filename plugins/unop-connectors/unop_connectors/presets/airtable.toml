@@ -1,0 +1,13 @@
+# Airtable Web API: records
+# Documentation: https://airtable.com/developers/web/api/introduction
+# Secret: the token alone. unop sends it as a Bearer token
+# Write /v0/YOUR_BASE_ID/* for one base
+
+description = "Airtable Web API: records"
+
+[connections.airtable]
+base_url = "https://api.airtable.com"
+methods = ["GET", "POST", "PATCH", "DELETE"]
+paths = ["/v0/*"]
+secret_ref = "env://AIRTABLE_TOKEN"
+expect_content_type = "application/json"

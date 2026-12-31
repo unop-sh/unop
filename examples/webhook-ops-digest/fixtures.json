@@ -1,0 +1,4 @@
+{
+  "agent write_digest": {"output": {"text": "One alert with high severity: the disk of db-1 is 91 % full."}},
+  "SEND smtps://smtp.example.com/ops@example.com": {"body": {}}
+}

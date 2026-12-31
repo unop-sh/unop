@@ -1,0 +1,13 @@
+# Together AI models
+# Documentation: https://docs.together.ai/reference/chat-completions-1
+# Secret: the API key alone. unop sends it as a Bearer token
+# To answer agent calls: runner = "openai-compat", and preset = "together" in [plugins.openai-compat]
+
+description = "Together AI models"
+
+[connections.together]
+type = "model-api"
+base_url = "https://api.together.ai"
+methods = ["POST"]
+paths = ["v1/chat/completions", "v1/embeddings", "v1/rerank", "v1/responses", "v1/images/generations", "v1/audio/transcriptions", "v1/audio/speech"]
+secret_ref = "env://TOGETHER_API_KEY"

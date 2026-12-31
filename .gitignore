@@ -1,0 +1,25 @@
+# Local source material. Keep raw transcripts and planning notes out of Git.
+arch/
+blueprint/
+blueprints/
+
+# OS noise
+.DS_Store
+
+# unop runtime state and generated files
+.runtime/
+outputs/
+logs/
+*.local.toml
+.env
+.venv/
+__pycache__/
+*.py[cod]
+
+# Disposable spikes. Never imported by core.
+scratch/
+.pytest_cache/
+
+# Local dogfooding workspace and private demo library
+sandbox/
+advanced-examples/

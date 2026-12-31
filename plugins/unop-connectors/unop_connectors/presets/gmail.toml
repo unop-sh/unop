@@ -1,0 +1,13 @@
+# Gmail API v1: read and send mail
+# Documentation: https://developers.google.com/workspace/gmail/api/reference/rest
+# Secret: an OAuth profile. Make it with: unop oauth login google --preset google ... --scope "https://www.googleapis.com/auth/gmail.modify"
+# A sent mail cannot come back. Use irreversible=True
+
+description = "Gmail API v1: read and send mail"
+
+[connections.gmail]
+base_url = "https://gmail.googleapis.com"
+methods = ["GET", "POST"]
+paths = ["/gmail/v1/users/me/messages", "/gmail/v1/users/me/messages/*", "/gmail/v1/users/me/drafts"]
+secret_ref = "oauth://google"
+expect_content_type = "application/json"

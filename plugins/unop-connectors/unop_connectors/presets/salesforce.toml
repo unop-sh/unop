@@ -1,0 +1,14 @@
+# Salesforce REST API v68.0: records and queries
+# Documentation: https://developer.salesforce.com/docs/atlas.en-us.api_rest.meta/api_rest/
+# Secret: an OAuth profile. Make it with: unop oauth login salesforce --preset salesforce ... --scope "api refresh_token"
+# Replace {domain} with yours. Until then, unop check refuses a request
+# The version is in the path
+
+description = "Salesforce REST API v68.0: records and queries"
+
+[connections.salesforce]
+base_url = "https://{domain}.my.salesforce.com"
+methods = ["GET", "POST", "PATCH", "DELETE"]
+paths = ["/services/data/v68.0/sobjects/*", "/services/data/v68.0/query"]
+secret_ref = "oauth://salesforce"
+expect_content_type = "application/json"

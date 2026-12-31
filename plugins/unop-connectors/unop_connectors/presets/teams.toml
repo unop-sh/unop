@@ -1,0 +1,12 @@
+# Microsoft Teams with Microsoft Graph: channel messages
+# Documentation: https://learn.microsoft.com/graph/api/resources/teams-api-overview
+# Secret: an OAuth profile. Make it with: unop oauth login microsoft --preset microsoft ... --scope "offline_access Channel.ReadBasic.All ChannelMessage.Send"
+
+description = "Microsoft Teams with Microsoft Graph: channel messages"
+
+[connections.teams]
+base_url = "https://graph.microsoft.com"
+methods = ["GET", "POST"]
+paths = ["/v1.0/me/joinedTeams", "/v1.0/teams/*/channels", "/v1.0/teams/*/channels/*/messages", "/v1.0/teams/*/channels/*/messages/*"]
+secret_ref = "oauth://microsoft"
+expect_content_type = "application/json"

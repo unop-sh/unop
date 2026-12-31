@@ -1,0 +1,13 @@
+# Xero Accounting API 2.0: invoices and contacts
+# Documentation: https://developer.xero.com/documentation/api/accounting/overview
+# Secret: an OAuth profile. Make it with: unop oauth login xero --auth-url ... --token-url ... --scope "offline_access accounting.invoices accounting.contacts"
+# All paths but /connections also want headers = { Xero-Tenant-Id = "ID of the organisation" }. /connections gives this ID
+
+description = "Xero Accounting API 2.0: invoices and contacts"
+
+[connections.xero]
+base_url = "https://api.xero.com"
+methods = ["GET", "POST", "PUT"]
+paths = ["/connections", "/api.xro/2.0/Invoices", "/api.xro/2.0/Invoices/*", "/api.xro/2.0/Contacts", "/api.xro/2.0/Contacts/*"]
+secret_ref = "oauth://xero"
+expect_content_type = "application/json"
