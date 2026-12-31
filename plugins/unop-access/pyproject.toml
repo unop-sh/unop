@@ -13,14 +13,14 @@ Repository = "https://github.com/unop-sh/unop"
 Issues = "https://github.com/unop-sh/unop/issues"
 
 [project.optional-dependencies]
-sso = ["pyjwt[crypto]>=2.10"]  # [access.oidc] and [access.proxy]
+sso = ["pyjwt[crypto]>=2.15.1"]  # [access.oidc] and [access.proxy]
 
 [project.entry-points."unop.plugins"]
 "access:users" = "unop_access:Access"
 "access:sessions" = "unop_access.sessions:Sessions"
 
 [dependency-groups]
-dev = ["pytest>=8", "pyjwt[crypto]>=2.10"]
+dev = ["pytest>=8", "pyjwt[crypto]>=2.15.1"]
 
 [tool.uv.sources]
 unop = { workspace = true }
