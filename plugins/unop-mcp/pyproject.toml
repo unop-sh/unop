@@ -5,7 +5,7 @@ description = "MCP servers as unop agent tools, triggers, and event sinks"
 readme = "README.md"
 requires-python = ">=3.12"
 license = "Apache-2.0"
-dependencies = ["unop>=0.1.0", "mcp>=2.4,<3", "httpx2>=2.10"]
+dependencies = ["unop>=0.1.0", "mcp>=2.4,<3", "httpx2>=2.18.4"]
 
 [project.urls]
 Homepage = "https://github.com/unop-sh/unop/tree/main/plugins/unop-mcp"
