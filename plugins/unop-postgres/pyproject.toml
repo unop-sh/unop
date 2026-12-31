@@ -5,7 +5,7 @@ description = "A Postgres journal and a pool of workers for unop"
 readme = "README.md"
 requires-python = ">=3.12"
 license = "Apache-2.0"
-dependencies = ["unop>=0.1.0", "psycopg[binary]>=3.2"]
+dependencies = ["unop>=0.1.0", "psycopg[binary]>=3.3.11"]
 
 [project.urls]
 Homepage = "https://github.com/unop-sh/unop/tree/main/plugins/unop-postgres"

@@ -13,7 +13,7 @@ Repository = "https://github.com/unop-sh/unop"
 Issues = "https://github.com/unop-sh/unop/issues"
 
 [project.optional-dependencies]
-pgvector = ["psycopg[binary]>=3.2"]
+pgvector = ["psycopg[binary]>=3.3.11"]
 
 [project.entry-points."unop.plugins"]
 "connection:vector" = "unop_vector:VectorDriver"
