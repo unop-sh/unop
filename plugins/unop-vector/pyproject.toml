@@ -1,0 +1,36 @@
+[project]
+name = "unop-vector"
+version = "0.1.0"
+description = "A vector store for unop with rules for each collection: SQLite, or PostgreSQL with pgvector"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+dependencies = ["unop>=0.1.0"]
+
+[project.urls]
+Homepage = "https://github.com/unop-sh/unop/tree/main/plugins/unop-vector"
+Repository = "https://github.com/unop-sh/unop"
+Issues = "https://github.com/unop-sh/unop/issues"
+
+[project.optional-dependencies]
+pgvector = ["psycopg[binary]>=3.2"]
+
+[project.entry-points."unop.plugins"]
+"connection:vector" = "unop_vector:VectorDriver"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.uv.sources]
+unop = { workspace = true }
+
+[build-system]
+requires = ["uv_build>=0.10.12,<0.11"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = ""
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--import-mode=importlib"

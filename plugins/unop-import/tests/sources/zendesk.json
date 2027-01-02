@@ -1,0 +1,2 @@
+{"triggers": [{"id": 1, "title": "VIP ticket ⭐ \"now\"", "active": true, "conditions": {"all": [{"field": "priority", "operator": "is", "value": "urgent"}, {"field": "current_tags", "operator": "includes", "value": "vip"}], "any": []},
+ "actions": [{"field": "set_tags", "value": "page vip"}, {"field": "notification_webhook", "value": ["01WEBHOOK", "{\"id\": \"{{ticket.id}}\", \"token\": \"@@KEY@@\"}"]}, {"field": "notification_user", "value": ["assignee_id", "Ticket {{ticket.id}}", "Look at {{ticket.title}}"]}]}]}

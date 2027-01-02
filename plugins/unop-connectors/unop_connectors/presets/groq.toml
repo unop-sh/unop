@@ -1,0 +1,13 @@
+# GroqCloud models
+# Documentation: https://console.groq.com/docs/api-reference
+# Secret: the API key alone. unop sends it as a Bearer token
+# To answer agent calls: runner = "openai-compat", and preset = "groq" in [plugins.openai-compat]
+
+description = "GroqCloud models"
+
+[connections.groq]
+type = "model-api"
+base_url = "https://api.groq.com"
+methods = ["POST"]
+paths = ["openai/v1/chat/completions", "openai/v1/responses", "openai/v1/audio/transcriptions", "openai/v1/audio/speech"]
+secret_ref = "env://GROQ_API_KEY"

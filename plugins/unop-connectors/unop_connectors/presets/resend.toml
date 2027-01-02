@@ -1,0 +1,14 @@
+# Resend API: send mail
+# Documentation: https://resend.com/docs/api-reference/introduction
+# Secret: the token alone. unop sends it as a Bearer token
+# Resend refuses a request without User-Agent. A sent mail cannot come back
+
+description = "Resend API: send mail"
+
+[connections.resend]
+base_url = "https://api.resend.com"
+methods = ["GET", "POST"]
+paths = ["/emails", "/emails/*"]
+secret_ref = "env://RESEND_API_KEY"
+expect_content_type = "application/json"
+headers = { User-Agent = "unop" }

@@ -1,0 +1,14 @@
+# GitLab REST API v4: projects, issues, and merge requests
+# Documentation: https://docs.gitlab.com/api/rest/authentication/
+# Secret: a personal, project, or group access token
+# For your own server, change base_url. For an OAuth token, delete secret_header
+
+description = "GitLab REST API v4: projects, issues, and merge requests"
+
+[connections.gitlab]
+base_url = "https://gitlab.com"
+methods = ["GET", "POST", "PUT", "DELETE"]
+paths = ["/api/v4/user", "/api/v4/projects/*"]
+secret_ref = "env://GITLAB_TOKEN"
+secret_header = "PRIVATE-TOKEN"
+expect_content_type = "application/json"

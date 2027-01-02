@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Workflow
+metadata: {generateName: nightly-}
+spec:
+  entrypoint: main
+  arguments:
+    parameters: [{name: day, value: monday}]
+  templates:
+    - name: main
+      dag:
+        tasks:
+          - {name: export, template: shell, arguments: {parameters: [{name: line, value: "export {{workflow.parameters.day}}"}]}}
+          - {name: check, dependencies: [export], template: call}
+          - {name: report, dependencies: [export], template: shell, when: "{{workflow.parameters.day}} == monday", arguments: {parameters: [{name: line, value: report}]}}
+          - {name: approve, dependencies: [check, report], template: wait}
+          - {name: volume, dependencies: [approve], template: claim}
+    - name: shell
+      inputs: {parameters: [{name: line}]}
+      container: {image: "alpine:3", command: [sh, -c], args: ["echo '{{inputs.parameters.line}}' --token @@TOKEN@@"]}
+    - name: call
+      http: {url: "https://jobs.example.com/check", method: POST, headers: [{name: X-Api-Key, value: "@@KEY@@"}], body: '{"day": "{{workflow.parameters.day}}"}'}
+    - {name: wait, suspend: {}}
+    - {name: claim, resource: {action: create, manifest: "kind: PersistentVolumeClaim"}}

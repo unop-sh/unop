@@ -1,0 +1,29 @@
+stages: [build, test, deploy]
+variables:
+  DB_PASSWORD: "@@PASSWORD@@"
+  REGION: eu
+.base: &base
+  image: node:22
+  before_script:
+    - npm ci
+build 🔨:
+  extends: .base
+  stage: build
+  script: [npm run build]
+unit:
+  extends: .base
+  stage: test
+  script:
+    - npm test
+lint:
+  stage: test
+  script: !reference [.base, before_script]
+deploy:
+  stage: deploy
+  secrets:
+    DEPLOY_KEY: {vault: production/deploy/key@ops}
+  script:
+    - ./deploy.sh "$REGION"
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      when: manual

@@ -1,0 +1,14 @@
+# OpenRouter: models of many providers with one key
+# Documentation: https://openrouter.ai/docs/api-reference/overview
+# Secret: the API key alone. unop sends it as a Bearer token
+# To answer agent calls: runner = "openai-compat", and preset = "openrouter" in [plugins.openai-compat]
+# Its decisions endpoint has a different format, thus it is not in the paths
+
+description = "OpenRouter: models of many providers with one key"
+
+[connections.openrouter]
+type = "model-api"
+base_url = "https://openrouter.ai"
+methods = ["POST"]
+paths = ["api/v1/chat/completions", "api/v1/embeddings", "api/v1/rerank", "api/v1/responses", "api/v1/audio/transcriptions", "api/v1/audio/speech"]
+secret_ref = "env://OPENROUTER_API_KEY"

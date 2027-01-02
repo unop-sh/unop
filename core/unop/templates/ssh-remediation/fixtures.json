@@ -1,0 +1,7 @@
+{
+  "EXEC ssh://ops@web-1.example.com/systemctl is-active nginx": [
+    {"body": {"exit_code": 3, "stdout": "inactive", "stderr": ""}},
+    {"body": {"exit_code": 0, "stdout": "active", "stderr": ""}}
+  ],
+  "EXEC ssh://ops@web-1.example.com/sudo systemctl restart nginx": {"body": {"exit_code": 0, "stdout": "", "stderr": ""}}
+}

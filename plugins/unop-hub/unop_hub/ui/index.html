@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>unop servers</title>
+<link rel="icon" href="/icon.svg">
+<script src="/theme.js"></script>
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/theme.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body class="shell">
+<a class="skip" href="#needs-title">Skip to what needs you</a>
+<aside class="side" aria-label="Views of unop">
+  <p class="brand"><img src="/icon.svg" alt="" width="20" height="20"> unop servers</p>
+  <nav id="nav" aria-label="Views"></nav>
+  <div id="who" class="who"></div>
+</aside>
+<header>
+  <button id="menu" type="button" class="quiet">Menu</button>
+  <h1 id="place">Overview</h1>
+  <p id="link" class="row muted" role="status">Connecting</p>
+  <div class="row push">
+    <button id="palette" type="button" class="quiet">Search <kbd class="hint">⌘K / Ctrl+K</kbd></button>
+    <button id="theme" type="button" class="quiet">Theme</button>
+    <button id="kill-all" type="button" class="danger">Stop everything on all servers</button>
+  </div>
+</header>
+<p id="lost" class="banner" role="alert" hidden>Connection lost. What you see can be out of date. Trying again.</p>
+<main>
+  <section id="overview">
+    <div id="health" class="health" role="group" aria-label="Health of all servers" data-part="fleet"><p class="muted">Loading</p></div>
+    <section aria-labelledby="needs-title" data-part="approvals">
+      <h2 id="needs-title" tabindex="-1">Needs you now</h2>
+      <div id="needs"><p class="muted">Loading</p></div>
+    </section>
+    <section aria-labelledby="nodes-title" data-part="fleet">
+      <div class="row spread">
+        <h2 id="nodes-title" tabindex="-1">Servers</h2>
+        <p id="fleet-count" class="muted number" role="status"></p>
+      </div>
+      <form id="fleet-filter" class="filters">
+        <label>Search <input name="words" type="search" autocomplete="off" placeholder="Name, address, workspace"></label>
+        <label>Region <select name="region"><option value="">All</option></select></label>
+        <label>Health <select name="health"><option value="">All</option></select></label>
+        <label>Role <select name="role"><option value="">All</option><option value="direct">The hub calls it</option><option value="outbound">It calls the hub</option><option value="hub">Hub</option></select></label>
+        <label class="row"><input name="waits" type="checkbox"> Only with open approvals</label>
+      </form>
+      <div id="crumbs" class="crumbs"></div>
+      <div id="map" class="map" role="group" aria-label="Pyramid of all servers"></div>
+      <div id="keys" class="keys"></div>
+      <div id="nodes"><p class="muted">Loading</p></div>
+    </section>
+    <section aria-labelledby="runs-title" data-part="runs">
+      <div class="row spread">
+        <h2 id="runs-title" tabindex="-1">Runs</h2>
+        <label id="workspace-label" class="row" hidden>Workspace <select id="workspace"></select></label>
+        <input id="runs-filter" type="search" aria-label="Filter runs" placeholder="Filter by server, workflow, state">
+      </div>
+      <div id="runs"><p class="muted">Loading</p></div>
+    </section>
+  </section>
+  <section id="query" hidden>
+    <section aria-labelledby="query-title">
+      <h2 id="query-title" tabindex="-1">Count runs on all servers</h2>
+      <form id="ask" class="filters">
+        <label>Server <select name="node"><option value="">All</option></select></label>
+        <label>Workspace <input name="workspace" autocomplete="off"></label>
+        <label>Workflow <input name="workflow" autocomplete="off"></label>
+        <label>State <input name="state" autocomplete="off" placeholder="FAILED"></label>
+        <label>Step <input name="step" autocomplete="off"></label>
+        <label>Since <input name="since" type="date"></label>
+        <label>Until <input name="until" type="date"></label>
+        <label>Group by <select name="group_by"><option value="">Nothing</option><option>node</option><option>workspace</option><option>workflow</option><option>state</option><option>step</option><option>day</option></select></label>
+        <label class="row"><input name="duration" type="checkbox" value="1"> Add durations</label>
+        <button class="primary">Count</button>
+      </form>
+      <div id="answer"></div>
+      <div><button id="sql" type="button">Open SQL</button></div>
+    </section>
+  </section>
+  <section id="metrics" hidden>
+    <section aria-labelledby="metrics-title">
+      <h2 id="metrics-title" tabindex="-1">Metrics of all servers</h2>
+      <div id="numbers" class="stack"><p class="muted">Loading</p></div>
+    </section>
+  </section>
+</main>
+</body>
+</html>

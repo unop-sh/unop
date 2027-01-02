@@ -1,0 +1,12 @@
+# Microsoft Graph v1.0: users, groups, mail, and calendar
+# Documentation: https://learn.microsoft.com/graph/api/overview
+# Secret: an OAuth profile. Make it with: unop oauth login microsoft --preset microsoft ... --scope "offline_access User.Read"
+
+description = "Microsoft Graph v1.0: users, groups, mail, and calendar"
+
+[connections.ms-graph]
+base_url = "https://graph.microsoft.com"
+methods = ["GET", "POST", "PATCH", "DELETE"]
+paths = ["/v1.0/me", "/v1.0/users", "/v1.0/users/*", "/v1.0/groups", "/v1.0/groups/*", "/v1.0/me/messages", "/v1.0/me/messages/*", "/v1.0/me/events", "/v1.0/me/events/*"]
+secret_ref = "oauth://microsoft"
+expect_content_type = "application/json"

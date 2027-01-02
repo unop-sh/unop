@@ -1,0 +1,21 @@
+{"name": "Urgent orders 🚨 (v2)", "nodes": [
+ {"id": "1", "name": "Webhook", "type": "n8n-nodes-base.webhook", "typeVersion": 2, "position": [0, 0], "parameters": {"httpMethod": "POST", "path": "orders"}},
+ {"id": "2", "name": "Get order 📦", "type": "n8n-nodes-base.httpRequest", "typeVersion": 4.2, "position": [200, 0], "parameters": {"url": "=https://shop.example.com/api/orders/{{ $json.body.order_id }}", "sendHeaders": true, "headerParameters": {"parameters": [{"name": "Authorization", "value": "Bearer @@TOKEN@@"}, {"name": "X-Tenant", "value": "eu"}]}}},
+ {"id": "3", "name": "Total > 1.000 €?", "type": "n8n-nodes-base.if", "typeVersion": 2.2, "position": [400, 0], "parameters": {"conditions": {"combinator": "and", "conditions": [{"leftValue": "={{ $json.total }}", "rightValue": 1000, "operator": {"type": "number", "operation": "gt"}}]}}},
+ {"id": "4", "name": "Tell \"sales\" & 'ops'", "type": "n8n-nodes-base.slack", "typeVersion": 2.3, "position": [600, -100], "parameters": {"resource": "message", "operation": "post", "select": "channel", "channelId": {"__rl": true, "mode": "name", "value": "sales"}, "text": "=Big order {{ $json.id }} of {{ $('Webhook').item.json.body.customer.name }} 🎉"}, "credentials": {"slackApi": {"id": "x", "name": "Slack"}}},
+ {"id": "5", "name": "Open a ticket", "type": "n8n-nodes-base.httpRequest", "typeVersion": 4.2, "position": [600, 0], "parameters": {"method": "POST", "url": "https://desk.example.com/api/tickets", "sendQuery": true, "queryParameters": {"parameters": [{"name": "api_key", "value": "@@KEY@@"}]}, "sendBody": true, "specifyBody": "json", "jsonBody": "={\"title\": {{ JSON.stringify($json.title) }}, \"order\": \"{{ $json.id }}\", \"tags\": [\"big\"]}"}},
+ {"id": "6", "name": "Small order", "type": "n8n-nodes-base.set", "typeVersion": 3.4, "position": [600, 200], "parameters": {"assignments": {"assignments": [{"id": "a", "name": "note", "type": "string", "value": "=Order {{ $json.id }} is small"}]}}},
+ {"id": "7", "name": "Merge", "type": "n8n-nodes-base.merge", "typeVersion": 3, "position": [800, 0], "parameters": {}},
+ {"id": "8", "name": "Score it", "type": "n8n-nodes-base.code", "typeVersion": 2, "position": [1000, 0], "parameters": {"jsCode": "const token = '@@SLACK@@';\nreturn [{json: {score: 1}}];"}},
+ {"id": "9", "name": "class", "type": "n8n-nodes-base.noOp", "typeVersion": 1, "position": [1200, 0], "parameters": {}},
+ {"id": "10", "name": "Sticky Note", "type": "n8n-nodes-base.stickyNote", "typeVersion": 1, "position": [0, 200], "parameters": {"content": "## Orders\n\"\"\"Do not change\"\"\""}}
+], "connections": {
+ "Webhook": {"main": [[{"node": "Get order 📦", "type": "main", "index": 0}]]},
+ "Get order 📦": {"main": [[{"node": "Total > 1.000 €?", "type": "main", "index": 0}]]},
+ "Total > 1.000 €?": {"main": [[{"node": "Tell \"sales\" & 'ops'", "type": "main", "index": 0}, {"node": "Open a ticket", "type": "main", "index": 0}], [{"node": "Small order", "type": "main", "index": 0}]]},
+ "Tell \"sales\" & 'ops'": {"main": [[{"node": "Merge", "type": "main", "index": 0}]]},
+ "Open a ticket": {"main": [[{"node": "Merge", "type": "main", "index": 1}]]},
+ "Small order": {"main": [[{"node": "Merge", "type": "main", "index": 1}]]},
+ "Merge": {"main": [[{"node": "Score it", "type": "main", "index": 0}]]},
+ "Score it": {"main": [[{"node": "class", "type": "main", "index": 0}]]}
+}}

@@ -1,0 +1,27 @@
+/* The token contract of all unop pages. To change the look, set these names again in theme.css. */
+:root {
+  color-scheme: dark light;
+  --bg: light-dark(#f7f7f8, #0b0c0e);
+  --surface: light-dark(#ffffff, #131417);
+  --surface-raised: light-dark(#f0f0f2, #1c1e22);
+  --border: light-dark(#e1e1e6, #282a30);
+  --text: light-dark(#15161a, #f1f2f4);
+  --text-muted: light-dark(#5b5d68, #a0a3ad);
+  --accent: light-dark(#0b6166, #74d3ca);
+  --ok: light-dark(#1b6b3a, #7fd69b);
+  --warn: light-dark(#854900, #efbb62);
+  --danger: light-dark(#ae241c, #ff9a90);
+
+  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-sans);
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-6: 48px;
+  --radius: 8px;
+  --motion: 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+:root[data-theme="dark"] { color-scheme: dark; }
+:root[data-theme="light"] { color-scheme: light; }

@@ -1,0 +1,14 @@
+# Stripe API: customers, payments, and refunds
+# Documentation: https://docs.stripe.com/api/versioning
+# Secret: a restricted key (rk_...). unop sends it as a Bearer token
+# Stripe wants a form: ctx.request(..., form={...}). It supports Idempotency-Key
+
+description = "Stripe API: customers, payments, and refunds"
+
+[connections.stripe]
+base_url = "https://api.stripe.com"
+methods = ["GET", "POST"]
+paths = ["/v1/customers", "/v1/customers/*", "/v1/payment_intents", "/v1/payment_intents/*", "/v1/charges/*", "/v1/refunds", "/v1/refunds/*", "/v1/balance"]
+secret_ref = "env://STRIPE_API_KEY"
+expect_content_type = "application/json"
+headers = { Stripe-Version = "2026-12-16.endive" }

@@ -1,0 +1,13 @@
+# Google Drive API v3: files
+# Documentation: https://developers.google.com/workspace/drive/api/reference/rest/v3
+# Secret: an OAuth profile. Make it with: unop oauth login google --preset google ... --scope "https://www.googleapis.com/auth/drive.file"
+# The content of a file (alt=media) has its own type. For it, make one more connection without expect_content_type
+
+description = "Google Drive API v3: files"
+
+[connections.google-drive]
+base_url = "https://www.googleapis.com"
+methods = ["GET", "POST", "PATCH", "DELETE"]
+paths = ["/drive/v3/files", "/drive/v3/files/*"]
+secret_ref = "oauth://google"
+expect_content_type = "application/json"

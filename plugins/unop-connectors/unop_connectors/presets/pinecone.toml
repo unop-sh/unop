@@ -1,0 +1,16 @@
+# Pinecone vector database
+# Documentation: https://docs.pinecone.io/reference/api/2026-10/data-plane/upsert
+# Secret: an API key. unop sends it in the header Api-Key
+# Replace {index-host} with the host of one index. A namespace is in the body, thus a path cannot limit it: use one index for each group of readers
+# A search is also a POST. To let only the search run without a question, use two connections: see "Vector databases" in the README
+
+description = "Pinecone vector database"
+
+[connections.pinecone]
+base_url = "https://{index-host}"
+methods = ["GET", "POST"]
+paths = ["/query", "/vectors/upsert", "/vectors/delete", "/vectors/fetch", "/describe_index_stats"]
+secret_ref = "env://PINECONE_API_KEY"
+secret_header = "Api-Key"
+headers = { X-Pinecone-Api-Version = "2026-10" }
+expect_content_type = "application/json"

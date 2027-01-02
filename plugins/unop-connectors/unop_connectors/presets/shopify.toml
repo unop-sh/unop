@@ -1,0 +1,15 @@
+# Shopify GraphQL Admin API 2026-10
+# Documentation: https://shopify.dev/docs/api/admin-graphql
+# Secret: an Admin API access token
+# Replace {shop} with yours. Until then, unop check refuses a request
+# One address does all reads and changes. unop cannot see which one it is
+
+description = "Shopify GraphQL Admin API 2026-10"
+
+[connections.shopify]
+base_url = "https://{shop}.myshopify.com"
+methods = ["POST"]
+paths = ["/admin/api/2026-10/graphql.json"]
+secret_ref = "env://SHOPIFY_ACCESS_TOKEN"
+secret_header = "X-Shopify-Access-Token"
+expect_content_type = "application/json"

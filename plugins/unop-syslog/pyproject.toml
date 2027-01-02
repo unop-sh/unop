@@ -1,0 +1,34 @@
+[project]
+name = "unop-syslog"
+version = "0.1.0"
+description = "Syslog (RFC 5424) for unop: start runs from messages, and send the events of runs to a log server"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+dependencies = ["unop>=0.1.0"]
+
+[project.urls]
+Homepage = "https://github.com/unop-sh/unop/tree/main/plugins/unop-syslog"
+Repository = "https://github.com/unop-sh/unop"
+Issues = "https://github.com/unop-sh/unop/issues"
+
+[project.entry-points."unop.plugins"]
+"trigger:syslog" = "unop_syslog:Syslog"
+"events:syslog" = "unop_syslog:Syslog"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.uv.sources]
+unop = { workspace = true }
+
+[build-system]
+requires = ["uv_build>=0.10.12,<0.11"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = ""
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--import-mode=importlib"

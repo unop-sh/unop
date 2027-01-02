@@ -1,0 +1,38 @@
+[project]
+name = "unop-import"
+version = "0.1.0"
+description = "Turn exported workflows of 12 products into unop workflows, and unop workflows back into three formats"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+dependencies = ["unop>=0.1.0", "pyyaml>=6.0.4"]
+
+
+[project.urls]
+Homepage = "https://github.com/unop-sh/unop/tree/main/plugins/unop-import"
+Repository = "https://github.com/unop-sh/unop"
+Issues = "https://github.com/unop-sh/unop/issues"
+
+[project.optional-dependencies]
+connectors = ["unop-connectors>=0.1.0"]
+
+[project.scripts]
+unop-import = "unop_import.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "types-pyyaml"]
+
+[tool.uv.sources]
+unop = { workspace = true }
+unop-connectors = { workspace = true }
+
+[build-system]
+requires = ["uv_build>=0.10.12,<0.11"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = ""
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--import-mode=importlib"

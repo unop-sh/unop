@@ -1,0 +1,81 @@
+[project]
+name = "unop-connectors"
+version = "0.1.0"
+description = "Connection packs for 46 known products, as TOML files"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+dependencies = ["unop>=0.1.0"]
+
+[project.urls]
+Homepage = "https://github.com/unop-sh/unop/tree/main/plugins/unop-connectors"
+Repository = "https://github.com/unop-sh/unop"
+Issues = "https://github.com/unop-sh/unop/issues"
+
+[project.scripts]
+unop-connectors = "unop_connectors.cli:main"
+
+[project.entry-points."unop.plugins"]
+"pack:airtable" = "unop_connectors:airtable"
+"pack:chroma" = "unop_connectors:chroma"
+"pack:cloudflare" = "unop_connectors:cloudflare"
+"pack:confluence" = "unop_connectors:confluence"
+"pack:datadog" = "unop_connectors:datadog"
+"pack:deepseek" = "unop_connectors:deepseek"
+"pack:discord" = "unop_connectors:discord"
+"pack:fireworks" = "unop_connectors:fireworks"
+"pack:github" = "unop_connectors:github"
+"pack:gitlab" = "unop_connectors:gitlab"
+"pack:gmail" = "unop_connectors:gmail"
+"pack:google-calendar" = "unop_connectors:google_calendar"
+"pack:google-drive" = "unop_connectors:google_drive"
+"pack:google-sheets" = "unop_connectors:google_sheets"
+"pack:groq" = "unop_connectors:groq"
+"pack:hubspot" = "unop_connectors:hubspot"
+"pack:jira" = "unop_connectors:jira"
+"pack:linear" = "unop_connectors:linear"
+"pack:milvus" = "unop_connectors:milvus"
+"pack:minimax" = "unop_connectors:minimax"
+"pack:moonshot-kimi" = "unop_connectors:moonshot_kimi"
+"pack:ms-graph" = "unop_connectors:ms_graph"
+"pack:notion" = "unop_connectors:notion"
+"pack:okta" = "unop_connectors:okta"
+"pack:ollama" = "unop_connectors:ollama"
+"pack:openrouter" = "unop_connectors:openrouter"
+"pack:pagerduty" = "unop_connectors:pagerduty"
+"pack:pinecone" = "unop_connectors:pinecone"
+"pack:qdrant" = "unop_connectors:qdrant"
+"pack:quickbooks" = "unop_connectors:quickbooks"
+"pack:qwen-dashscope" = "unop_connectors:qwen_dashscope"
+"pack:resend" = "unop_connectors:resend"
+"pack:salesforce" = "unop_connectors:salesforce"
+"pack:sendgrid" = "unop_connectors:sendgrid"
+"pack:servicenow" = "unop_connectors:servicenow"
+"pack:shopify" = "unop_connectors:shopify"
+"pack:slack" = "unop_connectors:slack"
+"pack:stripe" = "unop_connectors:stripe"
+"pack:teams" = "unop_connectors:teams"
+"pack:together" = "unop_connectors:together"
+"pack:twilio" = "unop_connectors:twilio"
+"pack:vllm" = "unop_connectors:vllm"
+"pack:weaviate" = "unop_connectors:weaviate"
+"pack:xero" = "unop_connectors:xero"
+"pack:zendesk" = "unop_connectors:zendesk"
+"pack:zhipu-glm" = "unop_connectors:zhipu_glm"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.uv.sources]
+unop = { workspace = true }
+
+[build-system]
+requires = ["uv_build>=0.10.12,<0.11"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = ""
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--import-mode=importlib"

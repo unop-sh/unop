@@ -1,0 +1,13 @@
+# SendGrid API v3: send mail
+# Documentation: https://www.twilio.com/docs/sendgrid/api-reference/mail-send/mail-send
+# Secret: the token alone. unop sends it as a Bearer token
+# For an EU subuser: https://api.eu.sendgrid.com. A sent mail cannot come back
+
+description = "SendGrid API v3: send mail"
+
+[connections.sendgrid]
+base_url = "https://api.sendgrid.com"
+methods = ["POST"]
+paths = ["/v3/mail/send"]
+secret_ref = "env://SENDGRID_API_KEY"
+expect_content_type = "application/json"

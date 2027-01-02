@@ -1,0 +1,51 @@
+[project]
+name = "unop-queue"
+version = "0.1.0"
+description = "Redis Streams, NATS, RabbitMQ, MQTT, and Kafka for unop: send and read messages, start runs, and publish events"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+dependencies = ["unop>=0.1.0"]
+
+[project.urls]
+Homepage = "https://github.com/unop-sh/unop/tree/main/plugins/unop-queue"
+Repository = "https://github.com/unop-sh/unop"
+Issues = "https://github.com/unop-sh/unop/issues"
+
+[project.optional-dependencies]
+amqp = ["pika>=1.5,<2"]
+kafka = ["kafka-python>=3.0.13,<4"]
+
+[project.entry-points."unop.plugins"]
+"connection:redis" = "unop_queue:Redis"
+"trigger:redis" = "unop_queue:Redis"
+"events:redis" = "unop_queue:Redis"
+"connection:nats" = "unop_queue:Nats"
+"trigger:nats" = "unop_queue:Nats"
+"events:nats" = "unop_queue:Nats"
+"connection:mqtt" = "unop_queue:Mqtt"
+"trigger:mqtt" = "unop_queue:Mqtt"
+"events:mqtt" = "unop_queue:Mqtt"
+"connection:amqp" = "unop_queue:Amqp"
+"trigger:amqp" = "unop_queue:Amqp"
+"events:amqp" = "unop_queue:Amqp"
+"connection:kafka" = "unop_queue:Kafka"
+"trigger:kafka" = "unop_queue:Kafka"
+"events:kafka" = "unop_queue:Kafka"
+
+[dependency-groups]
+dev = ["pytest>=8", "pika>=1.5,<2", "kafka-python>=3.0.13,<4"]
+
+[tool.uv.sources]
+unop = { workspace = true }
+
+[build-system]
+requires = ["uv_build>=0.10.12,<0.11"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = ""
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--import-mode=importlib"

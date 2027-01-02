@@ -1,0 +1,39 @@
+[project]
+name = "unop-daemon"
+version = "0.1.0"
+description = "HTTP API, event stream, webhooks, and web page for unop"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+dependencies = ["tomlkit>=0.13", "unop>=0.1.0", "unop-ui>=0.1.0"]
+
+[project.urls]
+Homepage = "https://github.com/unop-sh/unop/tree/main/plugins/unop-daemon"
+Repository = "https://github.com/unop-sh/unop"
+Issues = "https://github.com/unop-sh/unop/issues"
+
+[project.scripts]
+unop-daemon = "unop_daemon.server:main"
+unop-remote = "unop_daemon.remote:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[project.optional-dependencies]
+access = ["unop-access>=0.1.0"]  # users and roles
+
+[tool.uv.sources]
+unop-access = { workspace = true }
+unop = { workspace = true }
+unop-ui = { workspace = true }
+
+[build-system]
+requires = ["uv_build>=0.10.12,<0.11"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = ""
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--import-mode=importlib"

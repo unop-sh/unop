@@ -1,0 +1,8 @@
+{"Comment": "Refund 💸", "StartAt": "Get payment", "States": {
+ "Get payment": {"Type": "Task", "Resource": "arn:aws:states:::http:invoke", "Parameters": {"ApiEndpoint.$": "States.Format('https://pay.example.com/v1/payments/{}', $.payment_id)", "Method": "GET", "Authentication": {"ConnectionArn": "arn:aws:events:eu-west-1:123456789012:connection/pay/1"}, "Headers": {"X-Api-Key": "@@KEY@@"}}, "ResultPath": "$.payment", "Retry": [{"ErrorEquals": ["States.TaskFailed"], "MaxAttempts": 3}], "Next": "Large?"},
+ "Large?": {"Type": "Choice", "Choices": [{"And": [{"Variable": "$.payment.ResponseBody.amount", "NumericGreaterThan": 100}, {"Not": {"Variable": "$.payment.ResponseBody.state", "StringEquals": "refunded"}}], "Next": "Do both"}], "Default": "Nothing to do"},
+ "Do both": {"Type": "Parallel", "ResultPath": "$.both", "Branches": [
+   {"StartAt": "Refund 💳", "States": {"Refund 💳": {"Type": "Task", "Resource": "arn:aws:states:::http:invoke", "Parameters": {"ApiEndpoint": "https://pay.example.com/v1/refunds", "Method": "POST", "RequestBody": {"payment.$": "$.payment.ResponseBody.id", "note": "large"}}, "End": true}}},
+   {"StartAt": "Audit", "States": {"Audit": {"Type": "Task", "Resource": "arn:aws:states:::dynamodb:putItem", "Parameters": {"TableName": "audit"}, "End": true}}}], "Next": "Done"},
+ "Nothing to do": {"Type": "Pass", "Result": {"done": false}, "ResultPath": "$.result", "Next": "Done"},
+ "Done": {"Type": "Succeed"}}}

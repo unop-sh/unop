@@ -1,0 +1,5 @@
+{"cloud": true, "rules": [{"id": 1, "name": "Critical bug 🐞 → page", "state": "ENABLED", "trigger": {"component": "TRIGGER", "type": "jira.issue.event.trigger:created", "value": {}}, "components": [
+ {"id": "1", "component": "CONDITION", "type": "jira.issue.condition", "value": {"selectedField": {"type": "ID", "value": "priority"}, "comparison": "EQUALS", "compareValue": {"type": "NAME", "value": "Highest"}}, "children": []},
+ {"id": "2", "component": "ACTION", "type": "jira.issue.outgoing.webhook", "value": {"url": "https://page.example.com/v1/alerts", "method": "POST", "contentType": "custom", "customBody": "{\"title\": \"{{issue.summary}}\", \"key\": \"{{issue.key}}\"}", "headers": [{"name": "Authorization", "value": "Token @@TOKEN@@", "headerSecure": false}]}, "children": []},
+ {"id": "3", "component": "ACTION", "type": "jira.issue.comment", "value": {"comment": "The team has a page for {{issue.key}} 📟"}, "children": []},
+ {"id": "4", "component": "ACTION", "type": "jira.lookup.issues", "value": {"jql": "project = X"}, "children": []}]}]}

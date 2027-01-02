@@ -1,0 +1,14 @@
+# MiniMax models
+# Documentation: https://platform.minimax.io/docs/api-reference/text-chat-openai
+# Secret: the API key alone. unop sends it as a Bearer token
+# To answer agent calls: runner = "openai-compat", and preset = "minimax" in [plugins.openai-compat]
+# For an account in China: https://api.minimaxi.com
+
+description = "MiniMax models"
+
+[connections.minimax]
+type = "model-api"
+base_url = "https://api.minimax.io"
+methods = ["POST"]
+paths = ["v1/chat/completions"]
+secret_ref = "env://MINIMAX_API_KEY"

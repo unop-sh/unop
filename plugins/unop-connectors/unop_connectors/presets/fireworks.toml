@@ -1,0 +1,13 @@
+# Fireworks AI models
+# Documentation: https://docs.fireworks.ai/api-reference/post-chatcompletions
+# Secret: the API key alone. unop sends it as a Bearer token
+# To answer agent calls: runner = "openai-compat", and preset = "fireworks" in [plugins.openai-compat]
+
+description = "Fireworks AI models"
+
+[connections.fireworks]
+type = "model-api"
+base_url = "https://api.fireworks.ai"
+methods = ["POST"]
+paths = ["inference/v1/chat/completions", "inference/v1/embeddings", "inference/v1/rerank", "inference/v1/responses"]
+secret_ref = "env://FIREWORKS_API_KEY"

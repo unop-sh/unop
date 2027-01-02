@@ -1,0 +1,14 @@
+# GLM models of Z.ai (Zhipu AI)
+# Documentation: https://docs.z.ai/guides/overview/quick-start
+# Secret: the API key alone. unop sends it as a Bearer token
+# To answer agent calls: runner = "openai-compat", and preset = "zhipu-glm" in [plugins.openai-compat]
+# For an account in China: https://open.bigmodel.cn. That address also has embeddings and rerank
+
+description = "GLM models of Z.ai (Zhipu AI)"
+
+[connections.zhipu-glm]
+type = "model-api"
+base_url = "https://api.z.ai"
+methods = ["POST"]
+paths = ["api/paas/v4/chat/completions", "api/paas/v4/images/generations", "api/paas/v4/audio/transcriptions"]
+secret_ref = "env://ZAI_API_KEY"

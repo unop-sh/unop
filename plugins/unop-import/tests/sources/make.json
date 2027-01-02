@@ -1,0 +1,8 @@
+{"name": "Invoices ✉️", "flow": [
+ {"id": 1, "module": "gateway:CustomWebHook", "version": 1, "parameters": {"hook": 1}, "mapper": {}, "metadata": {"designer": {"x": 0, "y": 0}}},
+ {"id": 2, "module": "http:ActionSendData", "version": 3, "parameters": {}, "mapper": {"url": "https://erp.example.com/invoices/{{1.invoice}}", "method": "get", "headers": [{"name": "Authorization", "value": "Basic @@BASIC@@"}], "qs": []}, "metadata": {"designer": {"x": 300, "y": 0, "name": "Get the invoice"}}},
+ {"id": 3, "module": "builtin:BasicRouter", "version": 1, "mapper": null, "metadata": {"designer": {"x": 600, "y": 0}}, "routes": [
+   {"flow": [{"id": 4, "module": "slack:CreateMessage", "version": 4, "parameters": {}, "filter": {"name": "Not paid", "conditions": [[{"a": "{{2.data.state}}", "b": "open", "o": "text:equal"}]]}, "mapper": {"channel": "finance", "text": "Invoice {{2.data.number}} is open"}, "metadata": {"designer": {"x": 900, "y": 0, "name": "Tell finance 💶"}}}]},
+   {"flow": [{"id": 5, "module": "util:SetVariables", "version": 1, "parameters": {}, "mapper": {"variables": [{"name": "total", "value": "{{2.data.total}}"}]}, "metadata": {"designer": {"x": 900, "y": 300}}},
+             {"id": 6, "module": "google-drive:uploadAFile", "version": 1, "parameters": {}, "mapper": {"folder": "/x"}, "metadata": {"designer": {"x": 1200, "y": 300}}}]}]}
+], "metadata": {"version": 1}}

@@ -1,0 +1,15 @@
+# Qdrant vector database
+# Documentation: https://api.qdrant.tech/api-reference/search/query-points
+# Secret: an API key. unop sends it in the header api-key
+# Replace {cluster}. For your own server: base_url = "https://qdrant.example.com:6333"
+# A search is also a POST. To let only the search run without a question, use two connections: see "Vector databases" in the README
+
+description = "Qdrant vector database"
+
+[connections.qdrant]
+base_url = "https://{cluster}.cloud.qdrant.io:6333"
+methods = ["GET", "POST", "PUT"]
+paths = ["/collections/public_kb", "/collections/public_kb/points", "/collections/public_kb/points/query", "/collections/public_kb/points/delete"]
+secret_ref = "env://QDRANT_API_KEY"
+secret_header = "api-key"
+expect_content_type = "application/json"

@@ -1,0 +1,14 @@
+# Okta Management API: users and groups
+# Documentation: https://developer.okta.com/docs/reference/core-okta-api/
+# Secret: the complete value "SSWS TOKEN", or an OAuth token alone
+# Replace {domain} with yours. Until then, unop check refuses a request
+
+description = "Okta Management API: users and groups"
+
+[connections.okta]
+base_url = "https://{domain}.okta.com"
+methods = ["GET", "POST", "PUT", "DELETE"]
+paths = ["/api/v1/users", "/api/v1/users/*", "/api/v1/groups", "/api/v1/groups/*"]
+secret_ref = "env://OKTA_AUTH"
+expect_content_type = "application/json"
+headers = { User-Agent = "unop" }

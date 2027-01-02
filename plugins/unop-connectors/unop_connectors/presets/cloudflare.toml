@@ -1,0 +1,12 @@
+# Cloudflare API v4: zones and DNS records
+# Documentation: https://developers.cloudflare.com/api/
+# Secret: the token alone. unop sends it as a Bearer token
+
+description = "Cloudflare API v4: zones and DNS records"
+
+[connections.cloudflare]
+base_url = "https://api.cloudflare.com"
+methods = ["GET", "POST", "PATCH", "DELETE"]
+paths = ["/client/v4/zones", "/client/v4/zones/*/dns_records", "/client/v4/zones/*/dns_records/*"]
+secret_ref = "env://CLOUDFLARE_API_TOKEN"
+expect_content_type = "application/json"

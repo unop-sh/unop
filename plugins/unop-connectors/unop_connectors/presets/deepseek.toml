@@ -1,0 +1,13 @@
+# DeepSeek models
+# Documentation: https://api-docs.deepseek.com/
+# Secret: the API key alone. unop sends it as a Bearer token
+# To answer agent calls: runner = "openai-compat", and preset = "deepseek" in [plugins.openai-compat]
+
+description = "DeepSeek models"
+
+[connections.deepseek]
+type = "model-api"
+base_url = "https://api.deepseek.com"
+methods = ["POST"]
+paths = ["chat/completions"]
+secret_ref = "env://DEEPSEEK_API_KEY"

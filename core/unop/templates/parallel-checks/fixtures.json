@@ -1,0 +1,5 @@
+{
+  "GET https://status.example.com/health/api": {"body": {"ok": true}},
+  "GET https://status.example.com/health/web": {"body": {"ok": true}},
+  "GET https://status.example.com/health/worker": {"body": {"ok": false}}
+}

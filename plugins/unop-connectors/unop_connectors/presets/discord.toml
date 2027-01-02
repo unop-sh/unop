@@ -1,0 +1,13 @@
+# Discord API v10: channel messages
+# Documentation: https://discord.com/developers/docs/reference
+# Secret: the complete value "Bot TOKEN"
+
+description = "Discord API v10: channel messages"
+
+[connections.discord]
+base_url = "https://discord.com"
+methods = ["GET", "POST", "PATCH", "DELETE"]
+paths = ["/api/v10/users/@me", "/api/v10/channels/*/messages", "/api/v10/channels/*/messages/*"]
+secret_ref = "env://DISCORD_AUTH"
+expect_content_type = "application/json"
+headers = { User-Agent = "DiscordBot (unop, 1)" }

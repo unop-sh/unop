@@ -1,0 +1,257 @@
+# All plugins in one package for PyPI: uv build bundle --out-dir dist. The folders in plugins/ stay separate packages for the work in this
+# repository. This folder is not in the uv workspace. tests/integration/test_docs.py compares the tables with the pyproject.toml of each plugin.
+[project]
+name = "unop-plugins"
+version = "0.1.0"
+description = "The official plugins of the unop workflow runtime, with one extra for each plugin"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+dependencies = ["unop>=0.1.0"]
+
+[project.urls]
+Homepage = "https://github.com/unop-sh/unop/tree/main/plugins"
+Repository = "https://github.com/unop-sh/unop"
+Issues = "https://github.com/unop-sh/unop/issues"
+
+# An empty extra is a plugin that needs only unop.
+[project.optional-dependencies]
+a2a = []
+access = ["pyjwt[crypto]>=2.10"]
+acp = []
+agentdir = []
+anthropic = ["anthropic>=2.25,<3"]
+cedar = ["cedarpy>=4"]
+codeword = []
+cohere = ["cohere>=7.4,<8"]
+connectors = []
+container = []
+cron = []
+daemon = ["tomlkit>=0.13"]
+eject = []
+events = []
+fido2 = []
+gates = []
+gemini = ["google-genai>=3.12,<4"]
+graphql = ["graphql-core>=3.3,<3.4"]
+hub = ["tomlkit>=0.13"]
+import = ["pyyaml>=6.0.4"]
+k8s = []
+ldap = []
+mail = []
+mcp = ["httpx2>=2.10", "mcp>=2.4,<3"]
+mistral = ["mistralai>=3.14,<4"]
+oauth-presets = []
+opa = []
+openai = ["openai-agents>=0.30,<0.31"]
+openai-compat = []
+otel = []
+postgres = ["psycopg[binary]>=3.2"]
+queue = ["kafka-python>=3.0.13,<4", "pika>=1.5,<2"]
+router = []
+s3 = []
+sign = ["cryptography>=43"]
+site = []
+snmp = ["cryptography>=44"]
+sql = ["psycopg[binary]>=3.2", "pymysql[rsa]>=1.1"]
+ssh = []
+studio = ["tomlkit>=0.13"]
+syslog = []
+touchid = []
+tui = []
+ui = []
+vault = []
+vector = ["psycopg[binary]>=3.2"]
+xai = ["xai-sdk>=1.21,<2"]
+ai = ["anthropic>=2.25,<3", "cohere>=7.4,<8", "google-genai>=3.12,<4", "mistralai>=3.14,<4", "openai-agents>=0.30,<0.31", "xai-sdk>=1.21,<2"]
+all = ["anthropic>=2.25,<3", "cedarpy>=4", "cohere>=7.4,<8", "cryptography>=43", "cryptography>=44", "google-genai>=3.12,<4", "graphql-core>=3.3,<3.4", "httpx2>=2.10", "kafka-python>=3.0.13,<4", "mcp>=2.4,<3", "mistralai>=3.14,<4", "openai-agents>=0.30,<0.31", "pika>=1.5,<2", "psycopg[binary]>=3.2", "pyjwt[crypto]>=2.10", "pymysql[rsa]>=1.1", "pyyaml>=6.0.4", "tomlkit>=0.13", "xai-sdk>=1.21,<2"]
+
+[project.scripts]
+unop-a2a-server = "unop_a2a.server:main"
+unop-connectors = "unop_connectors.cli:main"
+unop-daemon = "unop_daemon.server:main"
+unop-eject = "unop_eject.cli:main"
+unop-graphql = "unop_graphql.server:main"
+unop-hub = "unop_hub.server:main"
+unop-hub-node = "unop_hub.agent:main"
+unop-import = "unop_import.cli:main"
+unop-remote = "unop_daemon.remote:main"
+unop-sign = "unop_sign.cli:main"
+unop-site = "unop_site.cli:main"
+unop-studio = "unop_studio:main"
+unop-tui = "unop_tui.cli:main"
+unop-worker = "unop_postgres.worker:main"
+
+[project.entry-points."unop.plugins"]
+"access:sessions" = "unop_access.sessions:Sessions"
+"access:users" = "unop_access:Access"
+"approval:cedar" = "unop_cedar:CedarDriver"
+"approval:codeword" = "unop_codeword:CodewordDriver"
+"approval:compose" = "unop_gates:ComposeDriver"
+"approval:fido2" = "unop_fido2:Fido2ApprovalDriver"
+"approval:opa" = "unop_opa:OpaDriver"
+"approval:touchid" = "unop_touchid:TouchIdApprovalDriver"
+"connection:a2a" = "unop_a2a:A2ADriver"
+"connection:amqp" = "unop_queue:Amqp"
+"connection:cohere" = "unop_cohere:CohereDriver"
+"connection:imap" = "unop_mail:Imap"
+"connection:k8s" = "unop_k8s:K8sDriver"
+"connection:kafka" = "unop_queue:Kafka"
+"connection:ldap" = "unop_ldap:Ldap"
+"connection:model-api" = "unop_openai_compat.endpoints:ModelApiDriver"
+"connection:mqtt" = "unop_queue:Mqtt"
+"connection:mysql" = "unop_sql:MysqlDriver"
+"connection:nats" = "unop_queue:Nats"
+"connection:pop3" = "unop_mail:Pop3"
+"connection:postgres" = "unop_sql:PostgresDriver"
+"connection:redis" = "unop_queue:Redis"
+"connection:s3" = "unop_s3:S3Driver"
+"connection:smtp" = "unop_mail:Smtp"
+"connection:snmp" = "unop_snmp:Snmp"
+"connection:ssh" = "unop_ssh:SshDriver"
+"connection:vector" = "unop_vector:VectorDriver"
+"events:amqp" = "unop_queue:Amqp"
+"events:http" = "unop_events:HttpSink"
+"events:kafka" = "unop_queue:Kafka"
+"events:mcp" = "unop_mcp.events:McpSink"
+"events:mqtt" = "unop_queue:Mqtt"
+"events:nats" = "unop_queue:Nats"
+"events:otel" = "unop_otel:OtelSink"
+"events:redis" = "unop_queue:Redis"
+"events:sign" = "unop_sign:ReceiptSink"
+"events:smtp" = "unop_mail:Smtp"
+"events:syslog" = "unop_syslog:Syslog"
+"executor:container" = "unop_container:ContainerExecutor"
+"folder:agentdir" = "unop_agentdir:FolderReader"
+"oauth_presets:default" = "unop_oauth_presets:presets"
+"pack:airtable" = "unop_connectors:airtable"
+"pack:chroma" = "unop_connectors:chroma"
+"pack:cloudflare" = "unop_connectors:cloudflare"
+"pack:confluence" = "unop_connectors:confluence"
+"pack:datadog" = "unop_connectors:datadog"
+"pack:deepseek" = "unop_connectors:deepseek"
+"pack:discord" = "unop_connectors:discord"
+"pack:fireworks" = "unop_connectors:fireworks"
+"pack:github" = "unop_connectors:github"
+"pack:gitlab" = "unop_connectors:gitlab"
+"pack:gmail" = "unop_connectors:gmail"
+"pack:google-calendar" = "unop_connectors:google_calendar"
+"pack:google-drive" = "unop_connectors:google_drive"
+"pack:google-sheets" = "unop_connectors:google_sheets"
+"pack:groq" = "unop_connectors:groq"
+"pack:hubspot" = "unop_connectors:hubspot"
+"pack:jira" = "unop_connectors:jira"
+"pack:linear" = "unop_connectors:linear"
+"pack:milvus" = "unop_connectors:milvus"
+"pack:minimax" = "unop_connectors:minimax"
+"pack:moonshot-kimi" = "unop_connectors:moonshot_kimi"
+"pack:ms-graph" = "unop_connectors:ms_graph"
+"pack:notion" = "unop_connectors:notion"
+"pack:okta" = "unop_connectors:okta"
+"pack:ollama" = "unop_connectors:ollama"
+"pack:openrouter" = "unop_connectors:openrouter"
+"pack:pagerduty" = "unop_connectors:pagerduty"
+"pack:pinecone" = "unop_connectors:pinecone"
+"pack:qdrant" = "unop_connectors:qdrant"
+"pack:quickbooks" = "unop_connectors:quickbooks"
+"pack:qwen-dashscope" = "unop_connectors:qwen_dashscope"
+"pack:resend" = "unop_connectors:resend"
+"pack:salesforce" = "unop_connectors:salesforce"
+"pack:sendgrid" = "unop_connectors:sendgrid"
+"pack:servicenow" = "unop_connectors:servicenow"
+"pack:shopify" = "unop_connectors:shopify"
+"pack:slack" = "unop_connectors:slack"
+"pack:stripe" = "unop_connectors:stripe"
+"pack:teams" = "unop_connectors:teams"
+"pack:together" = "unop_connectors:together"
+"pack:twilio" = "unop_connectors:twilio"
+"pack:vllm" = "unop_connectors:vllm"
+"pack:weaviate" = "unop_connectors:weaviate"
+"pack:xero" = "unop_connectors:xero"
+"pack:zendesk" = "unop_connectors:zendesk"
+"pack:zhipu-glm" = "unop_connectors:zhipu_glm"
+"runner:acp" = "unop_acp:AcpRunner"
+"runner:anthropic" = "unop_anthropic:AnthropicRunner"
+"runner:cohere" = "unop_cohere:CohereRunner"
+"runner:gemini" = "unop_gemini:GeminiRunner"
+"runner:mistral" = "unop_mistral:MistralRunner"
+"runner:openai" = "unop_openai:OpenAIRunner"
+"runner:openai-compat" = "unop_openai_compat:OpenAICompatRunner"
+"runner:router" = "unop_router:RouterRunner"
+"runner:xai" = "unop_xai:XaiRunner"
+"secret:vault" = "unop_vault:VaultSecrets"
+"sink:http" = "unop_events:HttpSink"
+"storage:postgres" = "unop_postgres:Postgres"
+"tools:mcp" = "unop_mcp:McpTools"
+"trigger:amqp" = "unop_queue:Amqp"
+"trigger:cron" = "unop_cron:CronTrigger"
+"trigger:imap" = "unop_mail:Imap"
+"trigger:kafka" = "unop_queue:Kafka"
+"trigger:mcp-events" = "unop_mcp.events:McpEvents"
+"trigger:mqtt" = "unop_queue:Mqtt"
+"trigger:nats" = "unop_queue:Nats"
+"trigger:pop3" = "unop_mail:Pop3"
+"trigger:redis" = "unop_queue:Redis"
+"trigger:snmp-trap" = "unop_snmp:TrapTrigger"
+"trigger:syslog" = "unop_syslog:Syslog"
+"trigger:watch" = "unop_cron:WatchTrigger"
+"ui:studio" = "unop_studio:panel"
+
+[build-system]
+requires = ["hatchling>=1.27"]  # uv_build cannot take modules from several folders
+build-backend = "hatchling.build"
+
+# The sdist gets the code from plugins/, and the wheel is built from the sdist.
+[tool.hatch.build.targets.sdist.force-include]
+"../LICENSE" = "LICENSE"
+"../plugins/unop-a2a/unop_a2a" = "unop_a2a"
+"../plugins/unop-access/unop_access" = "unop_access"
+"../plugins/unop-acp/unop_acp" = "unop_acp"
+"../plugins/unop-agentdir/unop_agentdir" = "unop_agentdir"
+"../plugins/unop-anthropic/unop_anthropic" = "unop_anthropic"
+"../plugins/unop-cedar/unop_cedar" = "unop_cedar"
+"../plugins/unop-codeword/unop_codeword" = "unop_codeword"
+"../plugins/unop-cohere/unop_cohere" = "unop_cohere"
+"../plugins/unop-connectors/unop_connectors" = "unop_connectors"
+"../plugins/unop-container/unop_container" = "unop_container"
+"../plugins/unop-cron/unop_cron" = "unop_cron"
+"../plugins/unop-daemon/unop_daemon" = "unop_daemon"
+"../plugins/unop-eject/unop_eject" = "unop_eject"
+"../plugins/unop-events/unop_events" = "unop_events"
+"../plugins/unop-fido2/unop_fido2" = "unop_fido2"
+"../plugins/unop-gates/unop_gates" = "unop_gates"
+"../plugins/unop-gemini/unop_gemini" = "unop_gemini"
+"../plugins/unop-graphql/unop_graphql" = "unop_graphql"
+"../plugins/unop-hub/unop_hub" = "unop_hub"
+"../plugins/unop-import/unop_import" = "unop_import"
+"../plugins/unop-k8s/unop_k8s" = "unop_k8s"
+"../plugins/unop-ldap/unop_ldap" = "unop_ldap"
+"../plugins/unop-mail/unop_mail" = "unop_mail"
+"../plugins/unop-mcp/unop_mcp" = "unop_mcp"
+"../plugins/unop-mistral/unop_mistral" = "unop_mistral"
+"../plugins/unop-oauth-presets/unop_oauth_presets" = "unop_oauth_presets"
+"../plugins/unop-opa/unop_opa" = "unop_opa"
+"../plugins/unop-openai/unop_openai" = "unop_openai"
+"../plugins/unop-openai-compat/unop_openai_compat" = "unop_openai_compat"
+"../plugins/unop-otel/unop_otel" = "unop_otel"
+"../plugins/unop-postgres/unop_postgres" = "unop_postgres"
+"../plugins/unop-queue/unop_queue" = "unop_queue"
+"../plugins/unop-router/unop_router" = "unop_router"
+"../plugins/unop-s3/unop_s3" = "unop_s3"
+"../plugins/unop-sign/unop_sign" = "unop_sign"
+"../plugins/unop-site/unop_site" = "unop_site"
+"../plugins/unop-snmp/unop_snmp" = "unop_snmp"
+"../plugins/unop-sql/unop_sql" = "unop_sql"
+"../plugins/unop-ssh/unop_ssh" = "unop_ssh"
+"../plugins/unop-studio/unop_studio" = "unop_studio"
+"../plugins/unop-syslog/unop_syslog" = "unop_syslog"
+"../plugins/unop-touchid/unop_touchid" = "unop_touchid"
+"../plugins/unop-tui/unop_tui" = "unop_tui"
+"../plugins/unop-ui/unop_ui" = "unop_ui"
+"../plugins/unop-vault/unop_vault" = "unop_vault"
+"../plugins/unop-vector/unop_vector" = "unop_vector"
+"../plugins/unop-xai/unop_xai" = "unop_xai"
+
+[tool.hatch.build.targets.wheel]
+include = ["/unop_*"]

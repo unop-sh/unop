@@ -1,0 +1,14 @@
+# GitHub REST API: repositories, issues, and pull requests
+# Documentation: https://docs.github.com/en/rest/about-the-rest-api/api-versions
+# Secret: the token alone. unop sends it as a Bearer token
+# Use a fine-grained token with only your repositories. Write /repos/OWNER/REPO/* for one repository
+
+description = "GitHub REST API: repositories, issues, and pull requests"
+
+[connections.github]
+base_url = "https://api.github.com"
+methods = ["GET", "POST", "PATCH"]
+paths = ["/user", "/repos/*", "/search/issues"]
+secret_ref = "env://GITHUB_TOKEN"
+expect_content_type = "application/json"
+headers = { X-GitHub-Api-Version = "2026-03-10", User-Agent = "unop" }

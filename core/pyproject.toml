@@ -1,0 +1,29 @@
+[project]
+name = "unop"
+version = "0.1.0"
+description = "File-first, unopinionated workflow runtime"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+dependencies = ["pydantic>=2"]
+
+[project.urls]
+Homepage = "https://github.com/unop-sh/unop"
+Repository = "https://github.com/unop-sh/unop"
+Issues = "https://github.com/unop-sh/unop/issues"
+
+[project.scripts]
+unop = "unop.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["uv_build>=0.10.12,<0.11"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = ""
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

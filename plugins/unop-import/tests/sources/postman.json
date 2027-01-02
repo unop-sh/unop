@@ -1,0 +1,6 @@
+{"info": {"name": "Shop API 🛒", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"}, "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "@@TOKEN@@", "type": "string"}]},
+ "variable": [{"key": "base", "value": "https://shop.example.com"}], "item": [
+ {"name": "Orders", "item": [
+  {"name": "Create \"order\" #1", "event": [{"listen": "test", "script": {"exec": ["const data = pm.response.json();", "pm.collectionVariables.set(\"order_id\", data.order.id);"]}}], "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\"sku\": \"{{sku}}\", \"count\": 2}"}, "url": {"raw": "{{base}}/orders"}}},
+  {"name": "Get order", "event": [{"listen": "test", "script": {"exec": ["pm.test('ok', () => pm.response.to.have.status(200));"]}}], "request": {"method": "GET", "header": [], "url": {"raw": "{{base}}/orders/{{order_id}}?full=true"}}}]},
+ {"name": "Log in", "request": {"auth": {"type": "basic", "basic": [{"key": "username", "value": "ops"}, {"key": "password", "value": "@@PASSWORD@@"}]}, "method": "POST", "header": [], "body": {"mode": "urlencoded", "urlencoded": [{"key": "scope", "value": "all"}]}, "url": "https://login.example.com/session"}}]}

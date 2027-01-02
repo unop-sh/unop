@@ -1,0 +1,37 @@
+name: release
+
+# Publishes unop and unop-plugins to PyPI. Start it by hand: Actions, release, Run workflow. A version that is complete on PyPI is skipped.
+# Both projects on PyPI must first name this file and the environment pypi as its Trusted Publisher. No token is stored here.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv build core --out-dir dist
+      - run: uv build bundle --out-dir dist
+      - name: Publish each version that is not complete on PyPI
+        run: |
+          for wheel in dist/*.whl; do
+            files=${wheel%-py3-none-any.whl}  # dist/unop_plugins-0.1.0
+            name=$(basename "${files%-*}" | tr _ -)
+            if [ "$(curl -s "https://pypi.org/pypi/$name/${files##*-}/json" | jq '.urls | length')" = 2 ]; then
+              echo "$name ${files##*-} is on PyPI"
+            else
+              uv publish --trusted-publishing always --check-url https://pypi.org/simple/ "$wheel" "$files.tar.gz"
+            fi
+          done

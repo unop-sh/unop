@@ -1,0 +1,12 @@
+# Google Calendar API v3: events
+# Documentation: https://developers.google.com/workspace/calendar/api/v3/reference
+# Secret: an OAuth profile. Make it with: unop oauth login google --preset google ... --scope "https://www.googleapis.com/auth/calendar.events"
+
+description = "Google Calendar API v3: events"
+
+[connections.google-calendar]
+base_url = "https://www.googleapis.com"
+methods = ["GET", "POST", "PATCH", "DELETE"]
+paths = ["/calendar/v3/users/me/calendarList", "/calendar/v3/calendars/*/events", "/calendar/v3/calendars/*/events/*"]
+secret_ref = "oauth://google"
+expect_content_type = "application/json"

@@ -1,0 +1,5 @@
+{
+  "SEARCH imaps://imap.example.com/INBOX": {"body": {"uids": [7]}},
+  "FETCH imaps://imap.example.com/INBOX": {"body": {"uid": 7, "text": "Hello, please send the invoice of March again."}},
+  "MOVE imaps://imap.example.com/INBOX>Done": {"body": {"new_uid": 3}}
+}

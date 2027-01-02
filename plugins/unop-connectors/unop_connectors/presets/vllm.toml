@@ -1,0 +1,14 @@
+# A vLLM server on this computer
+# Documentation: https://docs.vllm.ai/en/latest/serving/online_serving/
+# Secret: none
+# To answer agent calls: runner = "openai-compat", and preset = "vllm" in [plugins.openai-compat]
+# For a server on this computer, the operator permits it in policy.toml: allow_private_network = true in [plugins.model-api]
+# If the server has --api-key: secret_ref = "env://VLLM_API_KEY"
+
+description = "A vLLM server on this computer"
+
+[connections.vllm]
+type = "model-api"
+base_url = "http://127.0.0.1:8000"
+methods = ["POST"]
+paths = ["v1/chat/completions", "v1/embeddings", "v1/rerank", "v1/responses", "v1/audio/transcriptions"]

@@ -1,0 +1,13 @@
+# ServiceNow Table API: incidents and CMDB records
+# Documentation: https://www.servicenow.com/docs/bundle/rest-api-reference
+# Secret: the complete value "Basic <base64>" of USER:PASSWORD, or an OAuth token alone
+# Replace {instance} with yours. Until then, unop check refuses a request
+
+description = "ServiceNow Table API: incidents and CMDB records"
+
+[connections.servicenow]
+base_url = "https://{instance}.service-now.com"
+methods = ["GET", "POST", "PATCH", "DELETE"]
+paths = ["/api/now/table/incident", "/api/now/table/incident/*", "/api/now/table/cmdb_ci", "/api/now/table/cmdb_ci/*"]
+secret_ref = "env://SERVICENOW_AUTH"
+expect_content_type = "application/json"

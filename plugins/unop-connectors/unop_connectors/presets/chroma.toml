@@ -1,0 +1,15 @@
+# Chroma vector database
+# Documentation: https://docs.trychroma.com/reference/chroma-api/record/query-collection
+# Secret: an API key. unop sends it in the header x-chroma-token
+# Replace {tenant}, {database}, and {collection} (its UUID) in paths. For your own server: base_url = "https://chroma.example.com:8000"
+# A search is also a POST. To let only the search run without a question, use two connections: see "Vector databases" in the README
+
+description = "Chroma vector database"
+
+[connections.chroma]
+base_url = "https://api.trychroma.com"
+methods = ["POST"]
+paths = ["/api/v2/tenants/{tenant}/databases/{database}/collections/{collection}/query", "/api/v2/tenants/{tenant}/databases/{database}/collections/{collection}/upsert", "/api/v2/tenants/{tenant}/databases/{database}/collections/{collection}/delete"]
+secret_ref = "env://CHROMA_API_KEY"
+secret_header = "x-chroma-token"
+expect_content_type = "application/json"

@@ -1,0 +1,13 @@
+# QuickBooks Online API v3: invoices, customers, and queries
+# Documentation: https://developer.intuit.com/app/developer/qbo/docs/api/accounting/all-entities/invoice
+# Secret: an OAuth profile. Make it with: unop oauth login quickbooks --auth-url ... --token-url ... --scope "com.intuit.quickbooks.accounting"
+# For a test company: https://sandbox-quickbooks.api.intuit.com
+
+description = "QuickBooks Online API v3: invoices, customers, and queries"
+
+[connections.quickbooks]
+base_url = "https://quickbooks.api.intuit.com"
+methods = ["GET", "POST"]
+paths = ["/v3/company/*/invoice", "/v3/company/*/invoice/*", "/v3/company/*/customer", "/v3/company/*/customer/*", "/v3/company/*/query", "/v3/company/*/companyinfo/*"]
+secret_ref = "oauth://quickbooks"
+expect_content_type = "application/json"

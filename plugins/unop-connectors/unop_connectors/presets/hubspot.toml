@@ -1,0 +1,13 @@
+# HubSpot CRM API 2026-09: contacts, companies, deals, and tickets
+# Documentation: https://developers.hubspot.com/docs/api-reference/latest/overview
+# Secret: the token alone. unop sends it as a Bearer token
+# The version is in the path
+
+description = "HubSpot CRM API 2026-09: contacts, companies, deals, and tickets"
+
+[connections.hubspot]
+base_url = "https://api.hubapi.com"
+methods = ["GET", "POST", "PATCH", "DELETE"]
+paths = ["/crm/objects/2026-09/contacts", "/crm/objects/2026-09/contacts/*", "/crm/objects/2026-09/companies", "/crm/objects/2026-09/companies/*", "/crm/objects/2026-09/deals", "/crm/objects/2026-09/deals/*", "/crm/objects/2026-09/tickets", "/crm/objects/2026-09/tickets/*"]
+secret_ref = "env://HUBSPOT_TOKEN"
+expect_content_type = "application/json"

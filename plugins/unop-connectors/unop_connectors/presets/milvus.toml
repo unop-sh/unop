@@ -1,0 +1,14 @@
+# Milvus and Zilliz Cloud vector database
+# Documentation: https://docs.zilliz.com/reference/restful/search-v2
+# Secret: an API key, or user:password. unop sends it as a Bearer token
+# Replace {cluster-endpoint}. The collection is in the body, thus a path cannot limit it: use a key with a role for one collection
+# A search is also a POST. To let only the search run without a question, use two connections: see "Vector databases" in the README
+
+description = "Milvus and Zilliz Cloud vector database"
+
+[connections.milvus]
+base_url = "https://{cluster-endpoint}"
+methods = ["POST"]
+paths = ["/v2/vectordb/entities/search", "/v2/vectordb/entities/query", "/v2/vectordb/entities/upsert", "/v2/vectordb/entities/delete"]
+secret_ref = "env://MILVUS_TOKEN"
+expect_content_type = "application/json"

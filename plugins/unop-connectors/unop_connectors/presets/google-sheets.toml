@@ -1,0 +1,12 @@
+# Google Sheets API v4: values of a spreadsheet
+# Documentation: https://developers.google.com/workspace/sheets/api/reference/rest
+# Secret: an OAuth profile. Make it with: unop oauth login google --preset google ... --scope "https://www.googleapis.com/auth/spreadsheets"
+
+description = "Google Sheets API v4: values of a spreadsheet"
+
+[connections.google-sheets]
+base_url = "https://sheets.googleapis.com"
+methods = ["GET", "POST", "PUT"]
+paths = ["/v4/spreadsheets", "/v4/spreadsheets/*"]
+secret_ref = "oauth://google"
+expect_content_type = "application/json"

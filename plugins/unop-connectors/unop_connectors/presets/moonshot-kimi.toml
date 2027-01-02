@@ -1,0 +1,14 @@
+# Kimi models of Moonshot AI
+# Documentation: https://platform.moonshot.ai/docs/api/chat
+# Secret: the API key alone. unop sends it as a Bearer token
+# To answer agent calls: runner = "openai-compat", and preset = "moonshot-kimi" in [plugins.openai-compat]
+# For an account in China: https://api.moonshot.cn
+
+description = "Kimi models of Moonshot AI"
+
+[connections.moonshot-kimi]
+type = "model-api"
+base_url = "https://api.moonshot.ai"
+methods = ["POST"]
+paths = ["v1/chat/completions"]
+secret_ref = "env://MOONSHOT_API_KEY"
